@@ -1,5 +1,6 @@
 name: Test and deploy Don't Tell Mummy
 
+# A fresh push creates a fresh workflow run and a single Pages artifact.
 on:
   push:
     branches: [Main, main]

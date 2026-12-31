@@ -8,6 +8,19 @@
     level(b) { go('play'); Game.start({ level: +b.dataset.n }); }, daily() { go('play'); Game.start({ daily: true }); }, restart() { go('play'); Game.restart(); }, next() { go('play'); Game.next(); },
     pick(b) { Game.pick(+b.dataset.n); }, spread() { Game.confirmPick(); },
     who(b) { const id = b.dataset.id; if (Game.live && Game.pickById(id)) return; if (CAST[id]) return Screens.reveal(id); b.classList.remove('jolt'); void b.offsetWidth; b.classList.add('jolt'); setTimeout(() => b.classList.remove('jolt'), 600); if (Game.live) Game.say(id, id === 'mummy' ? 'Why is everyone whispering?' : EXTRAS[id][1]); },
+    async share() {
+      const g = Game.state;
+      if (!g) return;
+      const heard = Engine.sentence(g).map(part => part[0]).join('');
+      const result = Engine.outcome(g.belief);
+      const text = `DON'T TELL MUMMY! 🏢\nMummy heard: ${heard}\nVerdict: ${result.key.toUpperCase()}\nAbsurdity score: ${g.score.toLocaleString('en-IN')}\nCan you make the rumour even more ridiculous?`;
+      try {
+        if (navigator.share) await navigator.share({ title: "Don't Tell Mummy!", text });
+        else { await navigator.clipboard.writeText(text); toast('gossip', 'Your Mummy report is copied. Send it to your friends!'); }
+      } catch (err) {
+        if (err.name !== 'AbortError') toast('fact', 'Sharing is unavailable in this browser.');
+      }
+    },
     sound() { Store.sfx = !Store.sfx; Store.music = Store.sfx; Store.save(); Sound.on.sfx = Store.sfx; Sound.music(Store.music); $$('[data-act=sound]').forEach(b => b.outerHTML = UI.soundBtn()); }
   };
   document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b || b.disabled) return; Sound.boot(); if (b.dataset.act !== 'pick') Sound.play('tap'); A[b.dataset.act]?.(b); });

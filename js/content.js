@@ -52,4 +52,44 @@ const LEVELS = [
   { name: 'Society Meeting', time: 'Dusk', stops: 8, secs: 16, pow: .64, near: 4, facts: 2, wander: true, face: 'science', note: 'One more stop, tougher crowd, very little patience.' },
   { name: 'Wedding Night', time: 'Midnight', stops: 8, secs: 12, pow: .62, near: 4, facts: 2, wander: true, face: 'filmy', note: 'Four hundred guests, twelve seconds. Good luck, Chiku.' }
 ];
+/* Extra mutations: a larger joke pool keeps repeat sessions fresher. */
+TWISTS.drama.push(
+  { t: 'and now the building secretary has declared three days of mourning', c: 'Three days of official mourning.', d: 2 },
+  { t: 'and now the ceiling fan has requested a transfer', c: 'The ceiling fan wants a transfer.', d: 1 },
+  { t: 'and now the neighbours are rehearsing a courtroom scene', c: 'A courtroom drama in the lobby.', d: 2 }
+);
+TWISTS.travel.push(
+  { t: 'at the Taj Mahal, but the guide is a confused penguin', c: 'Taj Mahal. Penguin tour guide.', d: 2 },
+  { t: 'in a hot-air balloon above the society water tank', c: 'A balloon over the water tank.', d: 1 },
+  { t: 'on a secret platform between floors thirteen and fourteen', c: 'A secret floor that does not exist.', d: 2 }
+);
+TWISTS.filmy.push(
+  { t: 'with a dramatic courtroom objection from the family dog', c: 'The dog objects! In court!', d: 2 },
+  { t: 'as the camera zoomed into a plate of cold poha', c: 'A close-up of cold poha.', d: 1 },
+  { t: 'while a chorus sang the society anthem backwards', c: 'The society anthem, backwards.', d: 2 }
+);
+TWISTS.foodie.push(
+  { t: 'inside a biryani that came with its own passport', c: 'Biryani with a passport.', d: 2 },
+  { t: 'served on a tiny plate by a very serious squirrel', c: 'A squirrel served it.', d: 1 },
+  { t: 'with extra chutney and a handwritten apology', c: 'Extra chutney. Written apology.', d: 1 }
+);
+TWISTS.gossip.push(
+  { t: 'and the lift operator has started a podcast about it', c: 'The lift operator has a podcast.', d: 2 },
+  { t: 'according to a voice note from the colony pigeon', c: 'A pigeon sent a voice note.', d: 1 },
+  { t: 'and the entire residents’ group has changed its name', c: 'The residents’ group changed its name.', d: 2 }
+);
+TWISTS.science.push(
+  { t: 'because the pressure cooker was running on moonlight', c: 'Moonlight-powered pressure cooker.', d: 1 },
+  { t: 'after two magnets argued about the electricity bill', c: 'Magnets argued over the bill.', d: 2 },
+  { t: 'because the Wi-Fi password entered its quantum era', c: 'The Wi-Fi entered quantum mode.', d: 2 }
+);
+TWISTS.headphones.push(
+  { t: 'became the principal of', d: 2 },
+  { t: 'challenged to a dance battle by', d: 1 },
+  { t: 'started a secret cooking channel with', d: 2 }
+);
+TWISTS.fact.push(
+  { t: '', c: 'He removes your last twist. Next one hits double.', d: 0 },
+  { t: '', c: 'Correction notice issued. The next twist hits double.', d: 0 }
+);
 const GOAL = 20;

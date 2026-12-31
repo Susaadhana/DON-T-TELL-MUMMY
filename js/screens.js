@@ -59,7 +59,7 @@ const Screens = {
       <div class="nums"><div><b>${g.score.toLocaleString('en-IN')}</b>absurdity</div><div><b>${g.belief}%</b>believable</div><div><b>×${Engine.mult(g.best)}</b>best combo</div></div>
       <div><p class="was">What happened: <span>${Engine.original(g)}</span></p><p class="was">What Mummy heard:</p><p class="fin">${UI.rumour(Engine.sentence(g))}</p></div>
       <div class="crew">${Object.entries(crew).map(([id, c]) => `<div>${UI.face(id, id === 'fact' ? 'idle' : 'laugh')}<b>${id === 'fact' ? '+' + c.d + '%' : c.p.toLocaleString('en-IN')}</b>${CAST[id].name}</div>`).join('')}</div>
-      <div class="go">${next ? UI.btn('next', 'Next rumour', 'primary', 'play') + UI.btn('restart', 'Play again', 'yellow', 'redo') : UI.btn('restart', 'Play again', 'primary', 'redo')}${UI.btn('menu', 'Main menu', '', 'home')}</div></div></section>`, g.level);
+      <div class="go">${next ? UI.btn('next', 'Next rumour', 'primary', 'play') + UI.btn('restart', 'Play again', 'yellow', 'redo') : UI.btn('restart', 'Play again', 'primary', 'redo')}${UI.btn('share', 'Share Mummy report', 'teal', 'people')}${UI.btn('menu', 'Main menu', '', 'home')}</div></div></section>`, g.level);
     Sound.play({ win: 'win', suspicious: 'meh', trouble: 'lose' }[o.key]);
   }
 };
